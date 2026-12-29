@@ -67,3 +67,9 @@ jobs:
           gh release create "$TAG" out/MaterialLauncher-release.apk \
             --title "Material Launcher, сборка $TAG" \
             --notes "Установите MaterialLauncher-release.apk. Список изменений: CHANGELOG.md"
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MaterialLauncher-APK
+          path: '**/*.apk'
+          
