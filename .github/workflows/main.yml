@@ -1,4 +1,4 @@
-name: Build APK
+name: MY_NEW_APK
 
 on:
   workflow_dispatch:
@@ -10,10 +10,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unpack zip if exists
+      - name: Unpack zip
         run: |
           if [ -f "MaterialLauncher.zip" ]; then
-            unzip -q MaterialLauncher.zip -d extracted
+            unzip -q MaterialLauncher.zip -d unpacked
           fi
 
       - name: Set up JDK 17
@@ -25,14 +25,16 @@ jobs:
       - name: Build APK
         run: |
           PROJECT_DIR=$(find . -name "gradlew" -exec dirname {} \; | head -n 1)
+          echo "Found project at: $PROJECT_DIR"
           cd "$PROJECT_DIR"
           chmod +x gradlew
           ./gradlew assembleDebug
-          mkdir -p "$GITHUB_WORKSPACE/ready_apk"
-          find . -type f -name "*.apk" -exec cp -v {} "$GITHUB_WORKSPACE/ready_apk/" \;
+          mkdir -p "$GITHUB_WORKSPACE/out_apk"
+          find . -type f -name "*.apk" -exec cp -v {} "$GITHUB_WORKSPACE/out_apk/" \;
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: MaterialLauncher-APK
-          path: ready_apk/*.apk
+          path: out_apk/*.apk
+
